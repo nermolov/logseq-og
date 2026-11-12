@@ -26,10 +26,11 @@
       yarn = pkgs.yarn.override { inherit nodejs; };
       clojure = pkgs.clojure.override { inherit jdk; };
 
-      # android/variables.gradle: compileSdk 33; some Capacitor plugins use 34.
+      # android/variables.gradle: compileSdk 33; some Capacitor plugins use 34,
+      # and the send-intent plugin pins 31.
       # build-tools 33.0.1 is the AGP 8.1 default; 34.0.0 is what CI signs with.
       androidComposition = pkgs.androidenv.composeAndroidPackages {
-        platformVersions = [ "33" "34" ];
+        platformVersions = [ "31" "33" "34" ];
         buildToolsVersions = [ "33.0.1" "34.0.0" ];
         includeEmulator = false;
         includeSystemImages = false;
