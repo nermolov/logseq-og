@@ -67,7 +67,12 @@
         ANDROID_HOME = androidSdkRoot;
         ANDROID_SDK_ROOT = androidSdkRoot;
         # Use the SDK's aapt2 rather than the one Gradle downloads from Maven.
-        GRADLE_OPTS = "-Dorg.gradle.project.android.aapt2FromMavenOverride=${androidSdkRoot}/build-tools/34.0.0/aapt2";
+        # Native Electron addons (better-sqlite3, electron-deeplink) are shipped
+        # in the AppImage; keep the Nix linker wrapper from baking /nix/store
+        # RUNPATHs into them so they resolve against the target system's libs.
+        NIX_DONT_SET_RPATH = "1";
+        NIX_NO_SELF_RPATH = "1";
+        GRADLE_OPTS ="-Dorg.gradle.project.android.aapt2FromMavenOverride=${androidSdkRoot}/build-tools/34.0.0/aapt2";
 
         shellHook = ''
           echo "Logseq OG toolchain: node $(node --version), java ${jdk.version}, clojure ${clojure.version}"
