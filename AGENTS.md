@@ -9,6 +9,18 @@ built with shadow-cljs and gulp. Guidance for agents editing this repo.
   `src/electron/` and `src/main/electron/`; the plugin API is in `src/main/logseq/`.
 - State: document data lives in DataScript; UI state lives in atoms, and Rum components subscribe to both.
 
+## Product decisions (PDRs)
+- [pdr/](pdr/) holds product decision records: product *behavior* decisions the
+  user explicitly made, with their justification. Copy
+  [pdr/PDR_TEMPLATE.md](pdr/PDR_TEMPLATE.md) to `pdr/NNNN-short-title.md` (next
+  free number).
+- Read relevant PDRs before changing user-facing behavior, and follow them.
+- Write a PDR only when the user explicitly decides a product behavior (or asks
+  for one). Never invent decisions or justification; record the user's reasoning.
+  Technical/architecture choices are not PDRs.
+- To change a recorded decision, only do so at the user's direction, and supersede the
+  old PDR rather than editing it silently.
+
 ## Build & run
 - [docs/develop-logseq.md](docs/develop-logseq.md): requirements, `yarn watch`
   (browser at http://localhost:3001), desktop dev, REPL (nREPL on 8701).
