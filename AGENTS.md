@@ -45,7 +45,11 @@ built with shadow-cljs and gulp. Guidance for agents editing this repo.
 - [docs/dev-practices.md](docs/dev-practices.md) is the reference for all of this.
   - Lint everything: `bb dev:lint` (needs babashka). Individual linters: clj-kondo,
     `bb lint:carve` (unused vars), `bb lint:large-vars`, namespace docstrings,
-    datalog lint, translation lint, spell checker (`typos.toml`).
+    datalog lint, translation lint, `bb lint:pdr-refs` (PDR references in tests),
+    spell checker (`typos.toml`).
+  - Writing tests: new tests use `describe`/`context`/`it`, and every `it` cites
+    the PDR line it checks (or `:upstream` / `:none`). See "Writing tests" in
+    dev-practices.md before adding a test.
   - Unit tests: `yarn test` (shadow-cljs runner); focus, autorun, REPL and DB-test
     variants are described there.
   - E2E tests: `yarn e2e-test` (Playwright, `e2e-tests/`). If they fail on the

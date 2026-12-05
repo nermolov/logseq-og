@@ -63,6 +63,19 @@ bb lint:ns-docstrings
 
 To skip documenting a ns, use the common `^:no-doc` metadata flag.
 
+### PDR references in tests
+
+Tests cite the product decision record (PDR) they check; see [Writing
+tests](#writing-tests). To check those references:
+```sh
+bb lint:pdr-refs
+```
+
+It fails on a reference to a missing PDR or line, a blank or heading line, a
+`quote` that is not on the cited line, or a Superseded PDR. It warns on a
+Proposed PDR and on an e2e `it(...)` without `pdr(...)`. It also prints which
+Decision bullets of Accepted PDRs no test cites; that report never fails.
+
 ### Datalog linting
 
 We use [datascript](https://github.com/tonsky/datascript)'s datalog to power our
@@ -111,6 +124,94 @@ To configure it e.g. for dealing with false positives, see `typos.toml`.
 ## Testing
 
 We have unit, performance and end to end tests.
+
+### Writing tests
+
+New tests use RSpec-style `describe` / `context` / `it`, and every `it` says
+which product decision it checks. This applies to unit tests in `src/test/`
+and e2e tests in `e2e-tests/`. Tests in `deps/` keep using `clojure.test`.
+Existing tests are not migrated: convert a test only when you add a new case
+to it or substantially rewrite it. The reasons are in
+[ADR 0001](adrs/0001-tests-cite-pdrs.md).
+
+- `describe` names the unit or feature, `context` names a situation ("when
+  the page is unmarked", "on a journal page"), and `it` states one behavior as
+  a sentence.
+- Every `it` has a PDR reference, which is one of:
+  - a PDR number and line, `"0001:55"`, pointing at the line in
+    [docs/pdrs/](pdrs/) that decides the behavior. Point at the most specific
+    line; usually the first line of the bullet.
+  - the same with a `quote`, a short phrase that must appear on that line:
+    `{:ref "0001:55" :quote "Project view is off"}`. Optional; it makes the
+    lint catch a reference that points at the wrong line.
+  - several of these, when one test checks more than one decision. If an `it`
+    needs many, consider splitting it.
+  - `:upstream`: UX behavior inherited from Logseq, which no PDR decides.
+  - `:none`: plumbing (parsers, utilities, DB helpers) with no product
+    behavior.
+- If a test for a fork feature needs a behavior that no PDR decides, do not
+  pick one. Ask the user, record the answer in a new PDR that extends the old
+  one, and cite that.
+- Cite Accepted PDRs. Citing a Proposed PDR is allowed while it is being
+  drafted (the lint warns); citing a Superseded PDR is an error.
+
+A PDR is frozen once Accepted, so its line numbers stay valid. The only
+routine edits are changing the value on its Status line and appending a
+supersession link at the end. Anything else needs an explicit request from the
+user.
+
+Unit tests:
+
+```clojure
+(ns frontend.handler.project-test
+  (:require [cljs.test :refer [is use-fixtures]]
+            [frontend.test.helper :as test-helper :include-macros true
+             :refer [describe context it]]))
+
+(describe "project view"
+  (context "on a page that is not a project page"
+    (it {:pdr "0001:54"} "ignores the t v shortcut"
+      (is ...)))
+
+  (context "when the page is unmarked while project view is on"
+    (it {:pdr {:ref "0001:63" :quote "switches it straight back"}}
+        "switches straight back to outline view"
+      (is ...))))
+```
+
+- Each `it` becomes its own `deftest`, named from its labels, with its body in
+  a `testing` block that reads as the full sentence. Other keys in the
+  attribute map become var metadata, so `{:pdr :none :focus true}` works with
+  [focus tests](#focus-tests).
+- Use `{:async true}` for a body that returns a promise; it runs like
+  `deftest-async`.
+- A missing or malformed `:pdr`, or two tests in one namespace with the same
+  labels, fail at compile time.
+- See `frontend.db.project-page-test` for a working example.
+
+E2E tests:
+
+```ts
+import { describe, context, it, pdr } from './rspec'
+
+describe('Project view', () => {
+  context('on a page that is not a project', () => {
+    it('ignores the t v shortcut', pdr('0001:54'), async ({ page }) => { /* ... */ })
+  })
+
+  it('shows "No tasks on this page" when there are no tasks',
+     pdr({ ref: '0001:90', quote: 'No tasks on this page' }),
+     async ({ page }) => { /* ... */ })
+
+  it('keeps the selection after Escape', pdr('upstream'), async ({ page }) => { /* ... */ })
+})
+```
+
+- `pdr(...)` validates its argument when the spec loads, and stores it as
+  `pdr` annotations, which show in Playwright reports. An `it` without it fails
+  when it runs.
+- `it` is a Playwright test type, so `it.only`, `it.skip` and the usual
+  fixtures work.
 
 ### End to End Tests
 

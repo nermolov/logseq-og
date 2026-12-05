@@ -6,7 +6,7 @@
  *
  *   describe('Project view', () => {
  *     context('on a page that is not a project', () => {
- *       it('ignores the t v shortcut', pdr('0001:53'), async ({ page }) => { ... })
+ *       it('ignores the t v shortcut', pdr('0001:54'), async ({ page }) => { ... })
  *     })
  *   })
  *
