@@ -114,6 +114,9 @@
   lint:ns-docstrings
   logseq.bb-tasks.lint.ns-docstrings/-main
 
+  lint:pdr-refs
+  logseq.tasks.pdr-refs/lint
+
   nbb:watch
   logseq.bb-tasks.nbb.watch/watch
 

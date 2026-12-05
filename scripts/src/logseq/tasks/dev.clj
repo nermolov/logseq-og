@@ -13,13 +13,15 @@
   - clj-kondo lint
   - carve lint for unused vars
   - lint for vars that are too large
-  - lint invalid translation entries"
+  - lint invalid translation entries
+  - lint PDR references in tests"
   []
   (doseq [cmd ["clojure -M:clj-kondo --parallel --lint src --cache false"
                "bb lint:carve"
                "bb lint:large-vars"
                "bb lang:validate-translations"
-               "bb lint:ns-docstrings"]]
+               "bb lint:ns-docstrings"
+               "bb lint:pdr-refs"]]
     (println cmd)
     (shell cmd)))
 
