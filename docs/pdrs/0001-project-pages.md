@@ -4,7 +4,7 @@
 - **Decision date:** 2026-12-04
 - **Decided by:** Taylor Ermolov
 - **Related:** Planning conversation with Claude Code on branch `te/mods`;
-  terms defined in [GLOSSARY.md](../GLOSSARY.md)
+  terms defined in [GLOSSARY.md](../../GLOSSARY.md)
 
 ## Context
 

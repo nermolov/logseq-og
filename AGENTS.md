@@ -10,16 +10,28 @@ built with shadow-cljs and gulp. Guidance for agents editing this repo.
 - State: document data lives in DataScript; UI state lives in atoms, and Rum components subscribe to both.
 
 ## Product decisions (PDRs)
-- [pdr/](pdr/) holds product decision records: product *behavior* decisions the
-  user explicitly made, with their justification. Copy
-  [pdr/PDR_TEMPLATE.md](pdr/PDR_TEMPLATE.md) to `pdr/NNNN-short-title.md` (next
-  free number).
+- [docs/pdrs/](docs/pdrs/) holds product decision records: product *behavior*
+  decisions the user explicitly made, with their justification. Copy
+  [docs/pdrs/PDR_TEMPLATE.md](docs/pdrs/PDR_TEMPLATE.md) to
+  `docs/pdrs/NNNN-short-title.md` (next free number).
 - Read relevant PDRs before changing user-facing behavior, and follow them.
 - Write a PDR only when the user explicitly decides a product behavior (or asks
   for one). Never invent decisions or justification; record the user's reasoning.
-  Technical/architecture choices are not PDRs.
-- To change a recorded decision, only do so at the user's direction, and supersede the
-  old PDR rather than editing it silently.
+  Technical/architecture choices are not PDRs; they go in ADRs (below).
+- A PDR is frozen once its status is Accepted, because tests cite its line
+  numbers. Do not edit an Accepted PDR unless the user explicitly asks. The only
+  routine edits are changing the value on the Status line and appending a
+  supersession link at the end of the file; neither shifts earlier lines.
+- To change a recorded decision, only do so at the user's direction: write a new
+  PDR that supersedes the old one. If a needed behavior is not decided by any
+  PDR, ask the user, then record the answer in a new PDR that extends the old one.
+
+## Architecture decisions (ADRs)
+- [docs/adrs/](docs/adrs/) holds architecture decision records: technical choices
+  that are hard to reverse, surprising without context, and the result of a real
+  trade-off. Copy [docs/adrs/ADR_TEMPLATE.md](docs/adrs/ADR_TEMPLATE.md) to
+  `docs/adrs/NNNN-short-title.md` (next free number). Skip an ADR when any of the
+  three is missing.
 
 ## Build & run
 - [docs/develop-logseq.md](docs/develop-logseq.md): requirements, `yarn watch`
