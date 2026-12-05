@@ -1,5 +1,14 @@
 # PDR NNNN: Short decision title
 
+<!--
+A PDR can be edited freely while its status is Proposed. Once it is Accepted it
+is frozen, because tests cite it by line number (see "Writing tests" in
+docs/dev-practices.md). After acceptance, the only routine edits are changing
+the value on the Status line and appending to the Supersession section at the
+end of the file. Any other change needs an explicit request from the user;
+otherwise write a new PDR that extends or supersedes this one.
+-->
+
 - **Status:** Proposed
 - **Decision date:** YYYY-MM-DD, or Pending
 - **Decided by:** Name(s) of the person(s) who made this product decision
@@ -39,5 +48,7 @@ migrations, docs, or tests (for example, an e2e test that pins the behavior).
 
 ## Supersession (optional)
 
-Link any PDR this decision supersedes. If a later PDR replaces this one, change
-the status to Superseded and link the replacement here.
+Link any PDR this decision supersedes or extends. If a later PDR replaces this
+one, change the Status value to Superseded on its existing line and append the
+link to the replacement at the end of this section. Do not move or reword
+anything else.
