@@ -11,6 +11,10 @@ future reader would be surprised by it without context, and it was the result
 of a real trade-off. Product behavior goes in a PDR (docs/pdrs/), not here.
 Keep it short: a few paragraphs is normal. Delete the optional sections if they
 add nothing.
+
+Code may depart from an ADR without asking first when that is needed for the
+user's request, within reason. The departure must be noted in a code comment
+naming the ADR and raised with the user; see AGENTS.md.
 -->
 
 ## Context

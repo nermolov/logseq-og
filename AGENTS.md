@@ -25,6 +25,11 @@ built with shadow-cljs and gulp. Guidance for agents editing this repo.
 - To change a recorded decision, only do so at the user's direction: write a new
   PDR that supersedes the old one. If a needed behavior is not decided by any
   PDR, ask the user, then record the answer in a new PDR that extends the old one.
+- **If you find that what you are implementing is contrary to a PDR, stop
+  working and ask the user.** This covers a request that conflicts with a PDR,
+  a PDR whose assumptions turn out to be false (for example, it describes
+  existing behavior the code does not have), and a PDR that cannot be met as
+  written. Do not choose a side or work around it, even temporarily.
 
 ## Architecture decisions (ADRs)
 - [docs/adrs/](docs/adrs/) holds architecture decision records: technical choices
@@ -32,6 +37,14 @@ built with shadow-cljs and gulp. Guidance for agents editing this repo.
   trade-off. Copy [docs/adrs/ADR_TEMPLATE.md](docs/adrs/ADR_TEMPLATE.md) to
   `docs/adrs/NNNN-short-title.md` (next free number). Skip an ADR when any of the
   three is missing.
+- Follow existing ADRs. Unlike PDRs, an ADR may be set aside without asking
+  first when that is needed to do what the user asked, within reason: a small,
+  local departure, not a reversal of the architecture. When you do:
+  - leave a code comment at the departure naming the ADR and saying why, e.g.
+    `;; Departs from ADR 0003 (...): <reason>`;
+  - tell the user about it in your reply;
+  - if the departure replaces the decision rather than making a local exception,
+    write a new ADR that supersedes the old one.
 
 ## Build & run
 - [docs/develop-logseq.md](docs/develop-logseq.md): requirements, `yarn watch`

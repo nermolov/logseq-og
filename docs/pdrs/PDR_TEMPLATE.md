@@ -7,6 +7,9 @@ docs/dev-practices.md). After acceptance, the only routine edits are changing
 the value on the Status line and appending to the Supersession section at the
 end of the file. Any other change needs an explicit request from the user;
 otherwise write a new PDR that extends or supersedes this one.
+
+If you find that work you are doing is contrary to an Accepted PDR, stop and
+ask the user before going further (see AGENTS.md).
 -->
 
 - **Status:** Proposed

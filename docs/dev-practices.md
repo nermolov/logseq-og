@@ -149,6 +149,8 @@ to it or substantially rewrite it. The reasons are in
   - `:upstream`: UX behavior inherited from Logseq, which no PDR decides.
   - `:none`: plumbing (parsers, utilities, DB helpers) with no product
     behavior.
+- If a test or its implementation turns out to be contrary to a PDR, stop and
+  ask the user (see AGENTS.md).
 - If a test for a fork feature needs a behavior that no PDR decides, do not
   pick one. Ask the user, record the answer in a new PDR that extends the old
   one, and cite that.
